@@ -11,9 +11,14 @@
             --bg-color: #f3f4f6;
             --card-bg: #ffffff;
             --text-color: #1f2937;
+            --muted-text: #6b7280;
             --border-color: #e5e7eb;
             --danger: #ef4444;
             --danger-hover: #dc2626;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
         }
 
         body {
@@ -21,7 +26,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
+            padding: 12px;
             display: flex;
             justify-content: center;
         }
@@ -30,35 +35,40 @@
             width: 100%;
             max-width: 1150px;
             background: var(--card-bg);
-            padding: 30px;
+            padding: 16px;
             border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow-x: hidden;
         }
 
         h1 {
             margin-top: 0;
-            font-size: 1.75rem;
+            font-size: 1.4rem;
             color: var(--primary);
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
+        /* Formulaire : colonne sur mobile */
         .form-group {
             display: flex;
-            gap: 15px;
-            margin-bottom: 25px;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
             background: #f9fafb;
-            padding: 15px;
+            padding: 14px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
         }
 
         .form-group input {
-            flex: 1;
-            padding: 10px 15px;
+            width: 100%;
+            min-width: 0;
+            padding: 11px 14px;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             font-size: 1rem;
+            background: #fff;
             outline: none;
             transition: border-color 0.2s;
         }
@@ -71,54 +81,90 @@
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 11px 18px;
             border-radius: 6px;
             font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
             transition: background-color 0.2s;
+            min-height: 42px;
         }
 
         button:hover {
             background-color: var(--primary-hover);
         }
 
+        /* Statistiques */
         .stats {
             display: flex;
-            justify-content: space-around;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            text-align: center;
             background: #eef2ff;
-            padding: 15px;
+            padding: 14px;
             border-radius: 8px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             font-weight: bold;
             color: var(--primary);
         }
 
+        /* Affichage mobile : cartes */
         table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
         }
 
-        th, td {
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--border-color);
-            vertical-align: middle;
+        thead {
+            display: none;
         }
 
-        th {
-            background-color: #f9fafb;
+        tbody tr {
+            display: block;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        tbody td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            text-align: right;
+        }
+
+        tbody td:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+
+        tbody td::before {
+            content: attr(data-label);
             font-weight: 600;
-            color: #4b5563;
+            font-size: 0.875rem;
+            color: var(--muted-text);
+            text-align: left;
+            flex-shrink: 0;
         }
 
         .text-center {
-            text-align: center;
+            text-align: right;
         }
 
         .btn-delete {
             background-color: var(--danger);
-            padding: 6px 12px;
+            padding: 8px 14px;
             font-size: 0.875rem;
+            width: 100%;
         }
 
         .btn-delete:hover {
@@ -127,25 +173,26 @@
 
         .checkbox-grid {
             display: flex;
-            gap: 6px;
-            justify-content: center;
+            gap: 8px;
+            justify-content: flex-end;
             flex-wrap: wrap;
-            max-width: 180px;
-            margin: 0 auto;
         }
 
         .checkbox-container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 0.7rem;
-            color: #6b7280;
+            gap: 2px;
+            font-size: 0.75rem;
+            color: var(--muted-text);
         }
 
         input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
             cursor: pointer;
+            accent-color: var(--primary);
         }
 
         .badge-total {
@@ -162,6 +209,107 @@
             color: #9ca3af;
             font-style: italic;
             padding: 20px;
+        }
+
+        /* Tablette et ordinateur (>= 768px) : retour au tableau classique */
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                flex-direction: row;
+                gap: 15px;
+                padding: 15px;
+                margin-bottom: 25px;
+            }
+
+            .form-group input {
+                flex: 1;
+                width: auto;
+                padding: 10px 15px;
+            }
+
+            .form-group button {
+                flex-shrink: 0;
+            }
+
+            .stats {
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 15px;
+                margin-bottom: 25px;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tbody tr {
+                display: table-row;
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                padding: 0;
+                margin-bottom: 0;
+                box-shadow: none;
+            }
+
+            tbody td {
+                display: table-cell;
+                padding: 12px 15px;
+                border-bottom: 1px solid var(--border-color);
+                text-align: left;
+                vertical-align: middle;
+            }
+
+            tbody td:last-child {
+                padding-bottom: 12px;
+                margin-top: 0;
+            }
+
+            tbody td::before {
+                display: none;
+            }
+
+            th {
+                background-color: #f9fafb;
+                font-weight: 600;
+                color: #4b5563;
+                padding: 12px 15px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .text-center {
+                text-align: center;
+            }
+
+            .btn-delete {
+                width: auto;
+                padding: 6px 12px;
+            }
+
+            .checkbox-grid {
+                justify-content: center;
+                max-width: 180px;
+                margin: 0 auto;
+                gap: 6px;
+            }
+
+            input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+                min-width: 16px;
+            }
         }
     </style>
 </head>
@@ -183,7 +331,7 @@
             <div>Total des cours : <span id="totalCourses">0</span></div>
         </div>
 
-        <!-- Tableau des cours -->
+        <!-- Tableau / Cartes des cours -->
         <table>
             <thead>
                 <tr>
@@ -212,17 +360,15 @@
         const totalCoursesSpan = document.getElementById('totalCourses');
         const emptyState = document.getElementById('emptyState');
 
-        // Charger les cours sauvegardés depuis le localStorage (ou tableau vide si rien)
         let courses = JSON.parse(localStorage.getItem('saved_courses')) || [];
 
-        // Fonction pour sauvegarder dans le localStorage
         function saveCourses() {
             localStorage.setItem('saved_courses', JSON.stringify(courses));
         }
 
         function updateUI() {
             courseTableBody.innerHTML = '';
-            
+
             if (courses.length === 0) {
                 emptyState.style.display = 'block';
             } else {
@@ -235,10 +381,8 @@
                 totalH += course.hours;
 
                 const tr = document.createElement('tr');
-
                 let checkedHoursSum = 0;
-                
-                // Génération des 6 cases pour les 8h
+
                 let checkboxes8Html = '<div class="checkbox-grid">';
                 for (let i = 0; i < 6; i++) {
                     if (course.check8[i]) {
@@ -246,13 +390,12 @@
                     }
                     checkboxes8Html += `
                         <div class="checkbox-container">
-                            <span>S${i+1}</span>
+                            <span>S${i + 1}</span>
                             <input type="checkbox" ${course.check8[i] ? 'checked' : ''} onchange="toggleCheck(${index}, 'check8', ${i})">
                         </div>`;
                 }
                 checkboxes8Html += '</div>';
 
-                // Génération des 6 cases pour les 4h
                 let checkboxes4Html = '<div class="checkbox-grid">';
                 for (let i = 0; i < 6; i++) {
                     if (course.check4[i]) {
@@ -260,22 +403,22 @@
                     }
                     checkboxes4Html += `
                         <div class="checkbox-container">
-                            <span>S${i+1}</span>
+                            <span>S${i + 1}</span>
                             <input type="checkbox" ${course.check4[i] ? 'checked' : ''} onchange="toggleCheck(${index}, 'check4', ${i})">
                         </div>`;
                 }
                 checkboxes4Html += '</div>';
 
                 tr.innerHTML = `
-                    <td><strong>${escapeHtml(course.name)}</strong></td>
-                    <td>${course.hours} h</td>
-                    <td><strong>${course.dividedBy8}</strong></td>
-                    <td class="text-center">${checkboxes8Html}</td>
-                    <td class="text-center">${checkboxes4Html}</td>
-                    <td class="text-center">
+                    <td data-label="Nom du cours"><strong>${escapeHtml(course.name)}</strong></td>
+                    <td data-label="Heures">${course.hours} h</td>
+                    <td data-label="Heures / 8"><strong>${course.dividedBy8}</strong></td>
+                    <td data-label="Séances 8h" class="text-center">${checkboxes8Html}</td>
+                    <td data-label="Séances 4h" class="text-center">${checkboxes4Html}</td>
+                    <td data-label="Heures additionnées" class="text-center">
                         <span class="badge-total">${checkedHoursSum} h</span>
                     </td>
-                    <td class="text-center">
+                    <td data-label="Actions" class="text-center">
                         <button class="btn-delete" onclick="deleteCourse(${index})">Supprimer</button>
                     </td>
                 `;
@@ -306,7 +449,7 @@
                 check4: [false, false, false, false, false, false]
             });
 
-            saveCourses(); // Sauvegarde après ajout
+            saveCourses();
             courseNameInput.value = '';
             courseHoursInput.value = '';
             courseNameInput.focus();
@@ -316,13 +459,13 @@
 
         function deleteCourse(index) {
             courses.splice(index, 1);
-            saveCourses(); // Sauvegarde après suppression
+            saveCourses();
             updateUI();
         }
 
         function toggleCheck(courseIndex, field, sessionIndex) {
             courses[courseIndex][field][sessionIndex] = !courses[courseIndex][field][sessionIndex];
-            saveCourses(); // Sauvegarde après modification des cases
+            saveCourses();
             updateUI();
         }
 
@@ -345,7 +488,6 @@
             if (e.key === 'Enter') addCourse();
         });
 
-        // Affichage initial au chargement de la page
         updateUI();
     </script>
 </body>
